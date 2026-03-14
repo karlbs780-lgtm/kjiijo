@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday MON COEUR 🎂</title>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Cinzel+Decorative:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff69b4;
+            --hot: #ff1493;
+            --dark: #6d0025;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* ── SCREENS ── */
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .8s;
+            z-index: 10;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ── MUSIC BAR ── */
+        .music-bar {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, .7);
+            border: 1px solid var(--pink);
+            border-radius: 50px;
+            padding: 7px 14px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: .9rem;
+            transition: .3s;
+        }
+
+        .music-bar:hover {
+            background: rgba(255, 105, 180, .2);
+        }
+
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 16px;
+        }
+
+        .bars .b {
+            width: 3px;
+            background: var(--pink);
+            border-radius: 2px;
+            animation: eq .8s ease-in-out infinite;
+        }
+
+        .bars .b:nth-child(1) {
+            height: 6px;
+            animation-delay: 0s
+        }
+
+        .bars .b:nth-child(2) {
+            height: 12px;
+            animation-delay: .15s
+        }
+
+        .bars .b:nth-child(3) {
+            height: 8px;
+            animation-delay: .3s
+        }
+
+        .bars .b:nth-child(4) {
+            height: 14px;
+            animation-delay: .1s
+        }
+
+        .bars .b:nth-child(5) {
+            height: 5px;
+            animation-delay: .25s
+        }
+
+        @keyframes eq {
+
+            0%,
+            100% {
+                transform: scaleY(.4)
+            }
+
+            50% {
+                transform: scaleY(1)
+            }
+        }
+
+        .music-bar.paused .bars .b {
+            animation-play-state: paused;
+            opacity: .3;
+        }
+
+        /* ── SCREEN 0 — START ── */
+        #screen-start {
+            background: radial-gradient(ellipse at center, #1a0010 0%, #000 100%);
+            z-index: 20;
+        }
+
+        .start-cake {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 16px;
+            animation: bounce 1.2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-4deg)
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(4deg)
+            }
+        }
+
+        .start-title {
+            font-size: clamp(1.6rem, 5vw, 2.8rem);
+            color: var(--pink);
+            text-shadow: 0 0 20px var(--pink);
+            letter-spacing: 3px;
+            margin-bottom: 32px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, var(--hot), var(--dark));
+            border: none;
+            border-radius: 50px;
+            padding: 18px 50px;
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 20, 147, .7);
+            letter-spacing: 2px;
+            animation: btn-pulse 1.5s ease-in-out infinite;
+        }
+
+        .start-btn:active {
+            transform: scale(.95);
+        }
+
+        @keyframes btn-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(255, 20, 147, .7)
+            }
+
+            50% {
+                box-shadow: 0 0 55px rgba(255, 20, 147, 1)
+            }
+        }
+
+        .start-sub {
+            color: rgba(255, 185, 215, .5);
+            font-size: 1rem;
+            margin-top: 14px;
+        }
+
+        /* ── MATRIX ── */
+        #matrix {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── SCREEN 1 — COUNTDOWN ── */
+        #screen-countdown {
+            background: radial-gradient(ellipse at center, #1a0010 0%, #000 100%);
+        }
+
+        .cd-ring {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cd-ring svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: rotate(-90deg);
+        }
+
+        #cdCircle {
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .cd-num {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 6rem;
+            color: #fff;
+            text-shadow: 0 0 30px var(--pink), 0 0 60px var(--hot);
+        }
+
+        .cd-label {
+            font-size: 1.3rem;
+            color: var(--pink);
+            letter-spacing: 3px;
+            margin-top: 24px;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: .5
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        @keyframes num-pop {
+            0% {
+                transform: scale(1.5);
+                opacity: 0
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-10px)
+            }
+        }
+
+        @keyframes fhf {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0
+            }
+
+            10% {
+                opacity: 1
+            }
+
+            90% {
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0
+            }
+        }
+
+        /* ── SCREEN 2 — MAIN (Matrix + Title) ── */
+        #screen-main {
+            background: transparent;
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 20%, rgba(0, 0, 0, .78) 100%);
+        }
+
+        .main-inner {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            gap: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .main-hearts {
+            font-size: 2rem;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .cake-big {
+            font-size: 3.5rem;
+            animation: bounce 1.2s ease-in-out infinite;
+        }
+
+        .happy-txt {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            color: var(--pink);
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px var(--pink), 0 0 30px var(--hot);
+            animation: glow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 10px var(--pink), 0 0 30px var(--hot), 0 0 60px var(--pink)
+            }
+
+            50% {
+                text-shadow: 0 0 20px var(--pink), 0 0 60px var(--hot), 0 0 100px var(--pink)
+            }
+        }
+
+        .bday-big {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(2.8rem, 11vw, 8rem);
+            color: transparent;
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #c2185b, #ff69b4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: drop-shadow(0 0 18px #ff1493);
+            letter-spacing: 5px;
+            animation: grad 4s ease infinite, spulse 2s ease-in-out infinite;
+        }
+
+        @keyframes grad {
+
+            0%,
+            100% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+        }
+
+        @keyframes spulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.04)
+            }
+        }
+
+        .name-show {
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            color: #fff;
+            text-shadow: 0 0 20px var(--pink), 0 0 40px var(--hot);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .wish-txt {
+            font-size: clamp(.9rem, 2.5vw, 1.3rem);
+            color: #ffb3d9;
+            max-width: 560px;
+            line-height: 1.7;
+            opacity: .9;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, var(--hot), var(--dark));
+            border: none;
+            border-radius: 50px;
+            padding: 13px 32px;
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 20, 147, .5);
+            transition: .3s;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        .btn-book:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 35px rgba(255, 20, 147, .8);
+        }
+
+        /* ── CONFETTI & HEARTS ── */
+        .confetti-wrap {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .cp {
+            position: absolute;
+            border-radius: 2px;
+            animation: cfall linear infinite;
+        }
+
+        @keyframes cfall {
+            0% {
+                transform: translateY(-20px) rotate(0);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        .fh {
+            position: fixed;
+            animation: fhf linear infinite;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        /* ── SCREEN 3 — BOOK ── */
+        #screen-book {
+            background: #000;
+            overflow: hidden;
+        }
+
+        .book-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse at 40% 40%, #1f0020 0%, #000 70%);
+            pointer-events: none;
+        }
+
+        .book-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .book-title {
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            color: #fff;
+            text-shadow: 0 0 20px var(--pink);
+        }
+
+        /* PageFlip container */
+        .book-container {
+            position: relative;
+        }
+
+        /* Page styles for PageFlip */
+        .page {
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .page-cover {
+            background: linear-gradient(135deg, #1a0010, #2d0020, #1a0010) !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 12px;
+            border: 2px solid rgba(255, 105, 180, .5);
+        }
+
+        .cover-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .cover-heart {
+            font-size: 3rem;
+            animation: float 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px #ff1493);
+        }
+
+        .cover-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--pink);
+            text-shadow: 0 0 15px var(--pink);
+        }
+
+        .cover-msg {
+            font-family: 'Dancing Script', cursive;
+            font-size: .8rem;
+            color: #ffb3d9;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        .page-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            background: #0d0015;
+            box-sizing: border-box;
+        }
+
+        .page-content img {
+            width: 100%;
+            height: 72%;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 105, 180, .3);
+        }
+
+        .page-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1rem;
+            color: #ffb3d9;
+            margin-top: 10px;
+            text-shadow: 0 0 8px var(--pink);
+        }
+
+        .page-msg-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #100020, #1a0010);
+            box-sizing: border-box;
+        }
+
+        .page-msg-inner .ico {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .page-msg-inner p {
+            font-family: 'Dancing Script', cursive;
+            font-size: .95rem;
+            color: #fff;
+            line-height: 1.8;
+            text-shadow: 0 0 10px var(--pink);
+            white-space: pre-line;
+        }
+
+        /* Nav below book */
+        .book-nav {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-pg {
+            background: rgba(255, 105, 180, .15);
+            border: 2px solid var(--pink);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            color: var(--pink);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: sans-serif;
+        }
+
+        .btn-pg:hover {
+            background: rgba(255, 105, 180, .3);
+            transform: scale(1.1);
+        }
+
+        .hint {
+            font-family: 'Dancing Script', cursive;
+            font-size: .85rem;
+            color: rgba(255, 105, 180, .5);
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 2px solid rgba(255, 105, 180, .35);
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: rgba(255, 105, 180, .7);
+            font-family: 'Dancing Script', cursive;
+            font-size: .95rem;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-back:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="bgMusic" src="music.m4a" loop preload="auto"></audio>
+    <canvas id="matrix"></canvas>
+    <div class="confetti-wrap" id="confetti"></div>
+
+    <!-- Music bar -->
+    <div class="music-bar" id="musicBar" onclick="toggleMusic()">
+        <div class="bars">
+            <div class="b"></div>
+            <div class="b"></div>
+            <div class="b"></div>
+            <div class="b"></div>
+            <div class="b"></div>
+        </div>
+        <span>♪ I Thought I Saw Your Face</span>
+    </div>
+
+    <!-- ═══ SCREEN 0 — START ═══ -->
+    <div class="screen active" id="screen-start">
+        <span class="start-cake">🎂</span>
+        <div class="start-title">Un cadeau spécial<br>pour toi stella 💖</div>
+        <button class="start-btn" id="startBtn">🎉 Ouvrir mon cadeau</button>
+        <div class="start-sub">♪ avec musique</div>
+    </div>
+
+    <!-- ═══ SCREEN 1 — COUNTDOWN ═══ -->
+    <div class="screen" id="screen-countdown">
+        <div id="cdH" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;"></div>
+        <div class="cd-ring">
+            <svg width="250" height="250" viewBox="0 0 250 250">
+                <circle cx="125" cy="125" r="110" fill="none" stroke="rgba(255,105,180,.15)" stroke-width="8" />
+                <circle id="cdCircle" cx="125" cy="125" r="110" fill="none" stroke="var(--pink)" stroke-width="8"
+                    stroke-dasharray="691" stroke-dashoffset="0" stroke-linecap="round" />
+            </svg>
+            <div class="cd-num" id="cdNum">3</div>
+        </div>
+        <div class="cd-label">Prépare-toi... 💖</div>
+    </div>
+
+    <!-- ═══ SCREEN 2 — MAIN ═══ -->
+    <div class="screen" id="screen-main">
+        <div class="vignette"></div>
+        <div class="main-inner">
+            <div class="main-hearts">💖 💗 💖</div>
+            <div class="cake-big">🎂</div>
+            <div class="happy-txt">Happy</div>
+            <div class="bday-big">BIRTHDAY</div>
+            <div class="name-show">stella 🌸</div>
+            <div class="wish-txt" id="wishTxt">Que ce jour soit aussi beau et lumineux que tu l'es. ✨</div>
+            <button class="btn-book" onclick="goBook()">📖 Voir le livre de souvenirs</button>
+        </div>
+    </div>
+
+    <!-- ═══ SCREEN 3 — BOOK ═══ -->
+    <div class="screen" id="screen-book">
+        <div class="book-bg"></div>
+        <div class="book-wrapper">
+            <div class="book-title">📖 Livre de Souvenirs 💕</div>
+
+            <div class="book-container" id="bookContainer">
+                <div id="book">
+
+                    <!-- Couverture -->
+                    <div class="page page-cover">
+                        <div class="cover-inner">
+                            <div class="cover-heart">💝</div>
+                            <div class="cover-name">Happy Birthday Stella 🌸</div>
+                            <div class="cover-msg">Joyeux anniversaire bby ! 🎉 Je te souhaite une année remplie de
+                                bonheur, de réussite et de belles surprises. Merci d'être toujours là 💛</div>
+                        </div>
+                    </div>
+
+                    <!-- Page 1 — Photo 1 -->
+                    <div class="page">
+                        <div class="page-content">
+                            <img src="1.jpg"
+                                alt="Photo stella">
+                            <div class="page-caption">les meilleur souvenir 😂😂✨</div>
+                        </div>
+                    </div>
+
+                    <!-- Page 2 — Photo 2 -->
+                    <div class="page">
+                        <div class="page-content">
+                            <img src="2.jpg"
+                                alt="Photo Stella">
+                            <div class="page-caption">Des moments précieux 💕</div>
+                        </div>
+                    </div>
+
+                    <!-- Page 3 — Message -->
+                    <div class="page">
+                        <div class="page-msg-inner">
+                            <div class="ico">💌</div>
+                            <p>Joyeux anniversaire mon coeur 💕
+
+                                Tu mérites tout le bonheur du monde...
+                                Je t'apprécie énormément. ✨ 💛</p>
+                        </div>
+                    </div>
+
+                    <!-- Couverture dos -->
+                    <div class="page page-cover">
+                        <div class="cover-inner">
+                            <div class="cover-heart">💛</div>
+                            <div class="cover-name">Je t'apprécie<br>énormément !</div>
+                            <div class="cover-msg">~ Ton besty 🌸 after non</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="book-nav">
+                <button class="btn-pg" id="btnPrev" onclick="flipPrev()">◀</button>
+                <div class="hint">Clique sur les bords pour tourner</div>
+                <button class="btn-pg" id="btnNext" onclick="flipNext()">▶</button>
+            </div>
+            <button class="btn-back" onclick="goMain()">← Retour</button>
+        </div>
+    </div>
+
+    <script>
+        /* ── AUDIO ── */
+        const aud = document.getElementById('bgMusic');
+        let playing = false;
+        aud.volume = 0.75;
+        aud.addEventListener('play', () => { playing = true; document.getElementById('musicBar').classList.remove('paused'); });
+        aud.addEventListener('pause', () => { playing = false; document.getElementById('musicBar').classList.add('paused'); });
+        function toggleMusic() { playing ? aud.pause() : aud.play(); }
+
+        /* ── START BUTTON ── */
+        document.getElementById('startBtn').addEventListener('click', function () {
+            aud.play().catch(() => { });
+            showScreen('screen-countdown');
+            runCountdown();
+        });
+
+        /* ── SCREENS ── */
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('matrix').style.opacity = id === 'screen-main' ? '1' : '0';
+        }
+
+        /* ── COUNTDOWN ── */
+        const circ = document.getElementById('cdCircle');
+        const FULL = 691;
+        let cdV = 3;
+
+        function runCountdown() { cdV = 3; cdStep(); }
+
+        function cdStep() {
+            circ.style.strokeDashoffset = String(FULL - FULL * (cdV / 3));
+            const el = document.getElementById('cdNum');
+            el.textContent = cdV > 0 ? String(cdV) : '🎉';
+            el.style.animation = 'none'; void el.offsetWidth; el.style.animation = 'num-pop .35s ease';
+            if (cdV <= 0) {
+                setTimeout(() => { showScreen('screen-main'); spawnConfetti(); spawnHearts(); }, 700);
+                return;
+            }
+            cdV--;
+            setTimeout(cdStep, 1000);
+        }
+
+        // Countdown hearts
+        (function () {
+            const c = document.getElementById('cdH');
+            const em = ['💗', '💖', '💝', '🌸', '✨', '⭐', '💫'];
+            for (let i = 0; i < 20; i++) {
+                const h = document.createElement('div');
+                h.style.cssText = `position:absolute;font-size:${Math.random() * 1.4 + .8}rem;left:${Math.random() * 100}%;animation:fhf ${Math.random() * 6 + 6}s linear ${Math.random() * 5}s infinite`;
+                h.textContent = em[Math.floor(Math.random() * em.length)];
+                c.appendChild(h);
+            }
+        })();
+
+        /* ── MATRIX RAIN ── */
+        const cvs = document.getElementById('matrix');
+        const ctx = cvs.getContext('2d');
+        cvs.style.opacity = '0';
+        const CHARS = 'HAPPYBIRTHDAY0123456789♥♡✿★☆❀❤♪αβγΩ';
+        let cols, drops;
+        function rsz() { cvs.width = innerWidth; cvs.height = innerHeight; cols = Math.floor(cvs.width / 14); drops = Array.from({ length: cols }, () => Math.random() * -(cvs.height / 14)); }
+        rsz(); window.addEventListener('resize', rsz);
+        setInterval(() => {
+            ctx.fillStyle = 'rgba(0,0,0,.055)'; ctx.fillRect(0, 0, cvs.width, cvs.height);
+            for (let i = 0; i < cols; i++) {
+                const ch = CHARS[Math.floor(Math.random() * CHARS.length)], x = i * 14, y = drops[i] * 14, br = Math.random();
+                ctx.fillStyle = br > .98 ? '#fff' : br > .92 ? '#ff69b4' : br > .5 ? '#ff1493' : '#3d0015';
+                ctx.font = '14px monospace'; ctx.fillText(ch, x, y);
+                if (y > cvs.height && Math.random() > .975) drops[i] = 0;
+                drops[i] += .5;
+            }
+        }, 35);
+
+        /* ── CONFETTI & HEARTS ── */
+        const PCOLS = ['#ff69b4', '#ff1493', '#c2185b', '#fff', '#ffb3d9', '#ffd700'];
+        function spawnConfetti() {
+            const w = document.getElementById('confetti'); w.innerHTML = '';
+            for (let i = 0; i < 70; i++) {
+                const p = document.createElement('div'); p.className = 'cp';
+                Object.assign(p.style, {
+                    left: Math.random() * 100 + 'vw', background: PCOLS[Math.floor(Math.random() * PCOLS.length)],
+                    width: (Math.random() * 8 + 4) + 'px', height: (Math.random() * 8 + 4) + 'px',
+                    borderRadius: Math.random() > .5 ? '50%' : '2px', animationDuration: (Math.random() * 4 + 3) + 's',
+                    animationDelay: (Math.random() * 4) + 's'
+                });
+                w.appendChild(p);
+            }
+        }
+        function spawnHearts() {
+            document.querySelectorAll('.fh').forEach(h => h.remove());
+            const em = ['💗', '💖', '💝', '💕', '🌸', '✨', '⭐'];
+            for (let i = 0; i < 18; i++) {
+                const h = document.createElement('div'); h.className = 'fh';
+                h.textContent = em[Math.floor(Math.random() * em.length)];
+                Object.assign(h.style, {
+                    fontSize: (Math.random() * 1.2 + .8) + 'rem', left: Math.random() * 100 + 'vw',
+                    animationDuration: (Math.random() * 5 + 5) + 's', animationDelay: (Math.random() * 6) + 's'
+                });
+                document.body.appendChild(h);
+            }
+        }
+
+        /* ── PAGE FLIP BOOK ── */
+        let pageFlip = null;
+
+        function goBook() {
+            showScreen('screen-book');
+            if (!pageFlip) initBook();
+        }
+        function goMain() { showScreen('screen-main'); }
+
+        function initBook() {
+            // Responsive sizing
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const bookH = Math.min(vh * 0.55, 420);
+            const bookW = Math.min(vw * 0.42, 360);
+
+            pageFlip = new St.PageFlip(document.getElementById('book'), {
+                width: bookW,
+                height: bookH,
+                size: 'fixed',
+                showCover: true,
+                mobileScrollSupport: false,
+                usePortrait: false,
+                autoSize: false,
+                flippingTime: 700,
+                startPage: 0,
+                drawShadow: true,
+                maxShadowOpacity: 0.5,
+                swipeDistance: 30,
+            });
+            pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+        }
+
+        function flipNext() { if (pageFlip) pageFlip.flipNext(); }
+        function flipPrev() { if (pageFlip) pageFlip.flipPrev(); }
+
+        window.addEventListener('resize', () => {
+            if (pageFlip) {
+                pageFlip.destroy();
+                pageFlip = null;
+                if (document.getElementById('screen-book').classList.contains('active')) initBook();
+            }
+        });
+    </script>
+</body>
+
+</html>
